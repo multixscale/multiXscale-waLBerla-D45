@@ -89,7 +89,7 @@ void run(int argc, char** argv)
    const real_t L_0      = appParams.getParameter< real_t >("L0");        // length scale in cells
 
    const real_t latticeViscosity = (u_0 * L_0) / reynolds;
-   const uint_t numTimeSteps = 2000; // fixed for timed runs
+   const uint_t numTimeSteps = 200; // fixed for timed runs
 
    // ============================================================================================================== //
    //   Fields and initial state                                                                                     //
@@ -137,7 +137,7 @@ void run(int argc, char** argv)
                              << "\t3. Collision operator: population-space BGK\n"
                              << "\t4. Equilibrium: polynomial, order 3\n"
                              << "\t5. Lattice viscosity: " << latticeViscosity << "\n"
-                             << "\t6. Timed run with 2000 time steps\n"
+                             << "\t6. Timed run with " << numTimeSteps << " time steps\n"
                              << "\t8. Parameters: L0 = " << L_0 << ", Reynolds = " << reynolds << ", u_0 = " << u_0)
 
    // ============================================================================================================== //

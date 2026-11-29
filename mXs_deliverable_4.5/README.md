@@ -6,9 +6,9 @@ waLBerla applications for the fully periodic 3D Kida vortex, with kernels genera
 
 The kernels are generated at build time, so a Python environment is needed before configuring.
 It is set up with [uv](https://docs.astral.sh/uv/) by executing `uv sync` in the current working directory
-i.e. `mXs_deliverable_4.5`. 
+i.e. `mXs_deliverable_4.5`.
 
-In case uv is not installed execute 
+In case uv is not installed execute
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
@@ -19,6 +19,6 @@ After syncing, a virtual environment `mXs_deliverable_4.5/.venv` is created with
 - sympy 1.14.0
 
 The presets in `CMakeUserPresets.json` use this environment.
-**__NOTE__**: The `environment` and `cacheVariables` in the `mxs-cuda` preset need to be edited for your specific hardware. 
+**__NOTE__**: The `environment` and `cacheVariables` in the `mxs-cuda` preset need to be edited for your specific hardware.
 
 Instructions to build individual cases are specified in their respective directories.
