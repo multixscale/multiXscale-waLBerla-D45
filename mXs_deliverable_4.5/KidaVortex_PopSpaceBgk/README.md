@@ -10,7 +10,7 @@ The simulation uses:
 The timed counterpart without VTK output, same set-up, is `../KidaVortex_PopSpaceBgk_timed`.
 
 The case can be built using presets provided in the `CMakeUserPresets.json` file.
-The executable and associated parameter file are in `build/<preset>/mXs_deliverable_4.5/KidaVortex_PopSpaceBgk_timed/`.
+The executable and associated parameter file are in `build/<preset>/mXs_deliverable_4.5/KidaVortex_PopSpaceBgk/`.
 
 For a CUDA accelerated GPU build
 ```bash
@@ -24,5 +24,5 @@ module purge
 module load LUMI/25.09 partition/G PrgEnv-cray cray-mpich rocm/6.4.4 buildtools/25.09 lumi-CrayPath
 ```
 Then build using the `mxs-lumi-g` cmake preset.
-Prior to running, ensure that the `HSA_XNACK` enivornment variable is set (`export HSA_XNACK=1`). Without it,
+Prior to running, ensure that the `HSA_XNACK` environment variable is set (`export HSA_XNACK=1`). Without it,
 managed memory stays in host memory and is read over the CPU–GPU link.
