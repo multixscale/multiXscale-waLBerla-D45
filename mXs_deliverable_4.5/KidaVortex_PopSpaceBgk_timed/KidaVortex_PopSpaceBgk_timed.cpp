@@ -138,7 +138,7 @@ void run(int argc, char** argv)
                              << "\t4. Equilibrium: polynomial, order 3\n"
                              << "\t5. Lattice viscosity: " << latticeViscosity << "\n"
                              << "\t6. Timed run with " << numTimeSteps << " time steps\n"
-                             << "\t8. Parameters: L0 = " << L_0 << ", Reynolds = " << reynolds << ", u_0 = " << u_0)
+                             << "\t7. Parameters: L0 = " << L_0 << ", Reynolds = " << reynolds << ", u_0 = " << u_0)
 
    // ============================================================================================================== //
    //   Timed run                                                                                                    //

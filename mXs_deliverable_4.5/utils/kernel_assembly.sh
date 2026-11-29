@@ -11,7 +11,7 @@
 #   -MD -MT ... -MF ...    ->  removed                 (dependency file, not needed here)
 #
 # Usage, from mXs_deliverable_4.5 after building with the mxs-lumi-g preset:
-#   ./kernel_assembly.sh ../build/mxs-lumi-g KidaVortex_PopSpaceBgk_timed [<more targets> ...]
+#   bash utils/kernel_assembly.sh ../build/mxs-lumi-g KidaVortex_PopSpaceBgk_timed [<more targets> ...]
 # Output: <target>_gfx90a.s in the current directory, and the instruction table of each target.
 
 set -euo pipefail   # stop at the first error, unset variable or failing command in a pipe

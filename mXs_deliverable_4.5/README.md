@@ -19,6 +19,7 @@ After syncing, a virtual environment `mXs_deliverable_4.5/.venv` is created with
 - sympy 1.14.0
 
 The presets in `CMakeUserPresets.json` use this environment.
-**__NOTE__**: The `environment` and `cacheVariables` in the `mxs-cuda` preset need to be edited for your specific hardware.
+> [!NOTE]
+The `environment` and `cacheVariables` in the `mxs-cuda` preset need to be edited for your specific hardware.
 
 Instructions to build individual cases are specified in their respective directories.
