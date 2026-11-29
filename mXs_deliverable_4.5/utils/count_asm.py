@@ -11,8 +11,8 @@ from collections import Counter
 
 
 def short_name(mangled_name):
-    """KidaVortex3D::gen::<case>::... -> <case>, e.g. 'PopSpaceBgk'."""
-    found = re.search(r"gen\d+([A-Za-z]+)\d", mangled_name)
+    """KidaVortex_<case>_timed::gen::... -> <case>, e.g. 'PopSpaceBgk'."""
+    found = re.search(r"KidaVortex_([A-Za-z]+)_timed", mangled_name)
     return found.group(1) if found else mangled_name
 
 
@@ -63,3 +63,20 @@ print(f"{'':26s}" + "".join(f"{name[:24]:>26s}" for name in names))
 for label, belongs in groups:
     counts = [sum(n for m, n in kernels[name].items() if belongs(m)) for name in names]
     print(f"{label:26s}" + "".join(f"{c:>26d}" for c in counts))
+
+# the assembly rows of Table 1: all instructions, FP64 fma + mul + add (division steps not
+# counted), and scratch (spill) loads and stores
+def group_count(name, label):
+    belongs = dict(groups)[label]
+    return sum(n for m, n in kernels[name].items() if belongs(m))
+
+
+print("\nTable 1 rows")
+print(f"{'':26s}" + "".join(f"{name[:24]:>26s}" for name in names))
+table_rows = [
+    ("Instructions in kernel", lambda name: group_count(name, "total")),
+    ("FP64 operations in kernel", lambda name: sum(group_count(name, g) for g in ("f64 fma", "f64 mul", "f64 add"))),
+    ("Scratch (spill) instr.", lambda name: group_count(name, "scratch loads/stores")),
+]
+for label, value in table_rows:
+    print(f"{label:26s}" + "".join(f"{value(name):>26d}" for name in names))
