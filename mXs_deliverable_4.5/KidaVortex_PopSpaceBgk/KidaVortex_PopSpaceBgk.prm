@@ -1,0 +1,18 @@
+Domain
+{
+    blocks        <1, 1, 1>;          // one block per MPI rank
+    cellsPerBlock <100, 100, 100>;
+}
+
+ApplicationParameters
+{
+    L0       100;    // length scale in cells
+    Reynolds 5000;   // Re = u_0 L0 / nu
+    u_0      0.05;   // velocity scale
+    runtime  3.0;    // simulation time in units of L0 / u_0 (here 6000 steps)
+}
+
+OutputParameters
+{
+    vtkWriteFrequency 0;    // 0: write only the initial and the final state
+}

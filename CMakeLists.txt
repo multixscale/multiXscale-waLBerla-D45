@@ -97,6 +97,9 @@ option ( WALBERLA_BUFFER_DEBUG              "Type checking for BufferSystem ( sl
 option ( WALBERLA_ENABLE_V8CORE             "Enable the experimental v8 core library"        OFF )
 option ( WALBERLA_ENABLE_SWEEPGEN           "Enable the SweepGen metaprogramming system"     OFF )
 
+# MultiXscale deliverable 4.5 applications (mXs_deliverable_4.5)
+option ( WALBERLA_BUILD_MXS_DELIVERABLE      "Build the applications in mXs_deliverable_4.5"   OFF )
+
 # Profile guided optimization
 option ( WALBERLA_PROFILE_GENERATE          "Generates Profile for Optimization"                 )
 option ( WALBERLA_PROFILE_USE               "Uses Profile to optimize"                           )
@@ -997,6 +1000,10 @@ if(WALBERLA_BUILD_TESTS)
 endif()
 
 add_subdirectory (apps)
+
+if(WALBERLA_BUILD_MXS_DELIVERABLE)
+    add_subdirectory (mXs_deliverable_4.5)
+endif()
 
 walberla_export ()
 

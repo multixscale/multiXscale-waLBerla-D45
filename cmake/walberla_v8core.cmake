@@ -63,10 +63,12 @@ elseif(WALBERLA_BUILD_WITH_HIP)
 
     #   Suppress custom `#warning` messages in hip/std runtime headers which would otherwise cause compilation to fail
     #   See https://clang.llvm.org/docs/WarningSuppressionMappings.html
-    target_compile_options (
-        walberla_v8
-        INTERFACE $<$<COMPILE_LANGUAGE:HIP>:--warning-suppression-mappings=${walberla_SOURCE_DIR}/cmake/hip-warning-suppression.txt>
-    )
+    if(CMAKE_HIP_COMPILER_VERSION VERSION_GREATER_EQUAL 20)
+        target_compile_options (
+            walberla_v8
+            INTERFACE $<$<COMPILE_LANGUAGE:HIP>:--warning-suppression-mappings=${walberla_SOURCE_DIR}/cmake/hip-warning-suppression.txt>
+        )
+    endif()
 
 endif()
 

@@ -1,0 +1,20 @@
+[project]
+name = "mxs-deliverable-4-5"
+version = "1.0"
+description = "Python environment for generating the kernels of MultiXscale Deliverable 4.5"
+requires-python = ">=3.12"
+dependencies = [
+    "lbmpy",
+    "walberla-sweepgen",
+    "sympy==1.14.0",
+]
+
+[tool.uv]
+package = false
+# SweepGen pins lbmpy==2.1.1. The popspaceV2 branch is lbmpy 2.1.1 with the population-space module, but
+# it has no version tag, so its version does not match the pin; this replaces the pin with the branch.
+override-dependencies = ["lbmpy"]
+
+[tool.uv.sources]
+lbmpy = { git = "https://github.com/multixscale/multiXscale-lbmpy.git", branch = "popspaceV2" }
+walberla-sweepgen = { path = "../sweepgen", editable = true }

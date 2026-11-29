@@ -1,0 +1,65 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": ".mxs-base",
+      "hidden": true,
+      "description": "Settings shared by all mXs_deliverable_4.5 presets",
+      "inherits": [".sweepgen", ".ninja", ".release", ".user-base"],
+      "cacheVariables": {
+        "WALBERLA_BUILD_MXS_DELIVERABLE": "ON",
+        "Python_ROOT_DIR": "${sourceDir}/mXs_deliverable_4.5/.venv",
+        "WALBERLA_SWEEPGEN_MANAGED_VENV": "OFF",
+        "WALBERLA_BUILD_WITH_PYTHON": "OFF",
+        "WALBERLA_BUILD_WITH_CODEGEN": "OFF",
+        "WALBERLA_BUILD_TESTS": "OFF",
+        "WALBERLA_BUILD_BENCHMARKS": "OFF",
+        "WALBERLA_BUILD_TUTORIALS": "OFF",
+        "WALBERLA_BUILD_TOOLS": "OFF",
+        "WALBERLA_BUILD_EXAMPLES": "OFF",
+        "WALBERLA_BUILD_SHOWCASES": "OFF",
+        "WALBERLA_DOUBLE_ACCURACY": "ON",
+        "CMAKE_CXX_SCAN_FOR_MODULES": "OFF"
+      }
+    },
+    {
+      "name": "mxs-lumi-g",
+      "displayName": "MxS deliverable 4.5: LUMI-G (HIP, MI250X, Cray MPICH)",
+      "inherits": [".hip", ".mpionly", ".mxs-base"],
+      "environment": { "CC": "amdclang", "CXX": "amdclang++" },
+      "cacheVariables": {
+        "CMAKE_HIP_COMPILER": "amdclang++",
+        "CMAKE_HIP_ARCHITECTURES": "gfx90a",
+        "GPU_TARGETS": "gfx90a",
+        "CMAKE_PREFIX_PATH": "$env{ROCM_PATH}",
+        "MPI_HOME": "$env{MPICH_DIR}",
+        "MPI_CXX_SKIP_MPICXX": "ON",
+        "CMAKE_CXX_FLAGS": "-D__HIP_PLATFORM_AMD__ -DCCCL_DISABLE_FP16_SUPPORT -DCCCL_DISABLE_BF16_SUPPORT -isystem $env{ROCM_PATH}/include -include hip/hip_runtime_api.h",
+        "CMAKE_HIP_FLAGS": "-DCCCL_DISABLE_FP16_SUPPORT -DCCCL_DISABLE_BF16_SUPPORT -I${sourceDir}/mXs_deliverable_4.5/hip_workarounds"
+      }
+    },
+    {
+      "name": "mxs-cpu",
+      "displayName": "MxS deliverable 4.5: CPU only, MPI (correctness checks)",
+      "inherits": [".cpuonly", ".mpionly", ".mxs-base"],
+      "environment": { "CC": "gcc-14", "CXX": "g++-14" }
+    },
+    {
+      "name": "mxs-cuda",
+      "displayName": "MxS deliverable 4.5: CUDA workstation (RTX 3050, compute capability 8.6), MPI",
+      "inherits": [".cuda", ".mpionly", ".mxs-base"],
+      "environment": { "CC": "gcc-14", "CXX": "g++-14", "WALBERLA_CI_CUDA_ARCHITECTURES": "86" },
+      "cacheVariables": {
+        "CMAKE_CUDA_COMPILER": "/usr/local/cuda-13.4/bin/nvcc",
+        "CMAKE_CUDA_HOST_COMPILER": "g++-14",
+        "CUDAToolkit_ROOT": "/usr/local/cuda-13.4"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "mxs-lumi-g", "configurePreset": "mxs-lumi-g" },
+    { "name": "mxs-cpu",    "configurePreset": "mxs-cpu" },
+    { "name": "mxs-cuda",   "configurePreset": "mxs-cuda" }
+  ]
+}
