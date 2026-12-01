@@ -1,7 +1,7 @@
-"""Operation counts of the collision rules in the operation-count table of the report: lbmpy's SRT method with the
-collision in population space and in raw-moment space, and PopulationSpaceBGK, for the guided
-equilibrium (D2Q9 only) and the polynomial equilibria of order 2 and 3, with and without
-zero-centered storage, on the D2Q9, D3Q15, D3Q19 and D3Q27 stencils.
+"""Operation counts of the collision rules for lbmpy's SRT method with the collision in population space and in
+raw-moment space, and PopulationSpaceBGK, for the guided equilibrium (D2Q9 only) and the polynomial equilibria
+of order 2 and 3, with and without zero-centered storage, on the D2Q9, D3Q15, D3Q19 and D3Q27 stencils.
+The operation counts of the simplified and unsimplified PopulationSpaceBGK collision rules is also presented.
 
 Usage, from the repository root:
     mXs_deliverable_4.5/.venv/bin/python mXs_deliverable_4.5/utils/operation_counts.py
@@ -76,3 +76,25 @@ for stencil_name in ["D2Q9", "D3Q15", "D3Q19", "D3Q27"]:
             )
             print_group(stencil, f"PolyEq Order {order}", "T" if deviation else "F", equilibrium)
     print()
+
+
+# operation counts of the PopulationSpaceBGK with and without simplifications.
+print("=" * 72)
+print("PopulationSpaceBGK without and with simplifications")
+print("=" * 72)
+print("  Equilibrium  | Stencil | simplify=False        | simplify=True")
+print("-" * 72)
+for stencil_name in ["D2Q9", "D3Q15", "D3Q19", "D3Q27"]:
+    stencil = LBStencil(stencil_name)
+    equilibria = []
+    if stencil.name == "D2Q9":
+        equilibria.append(("Guided", D2Q9GuidedEquilibrium(stencil)))
+    for order in [2, 3]:
+        equilibria.append((f"PolyEq Order {order}", DiscreteHydrodynamicMaxwellian(
+            stencil=stencil, compressible=compressible, deviation_only=True, c_s_sq=stencil.theta, order=order)))
+    for label, equilibrium in equilibria:
+        counts = [fmt(PopulationSpaceBGK(stencil=stencil, feq=equilibrium, lattice_viscosity=nu,
+                                         simplify=simplify).get_collision_rule().operation_count)
+                  for simplify in (False, True)]
+        print(f"{label:14s} | {stencil.name:7s} | {counts[0]:21s} | {counts[1]}")
+    print("-" * 72)
