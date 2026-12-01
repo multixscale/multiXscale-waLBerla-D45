@@ -1,0 +1,20 @@
+Domain
+{
+    blocks        <1, 1, 1>;          // one block per MPI rank
+    cellsPerBlock <100, 100, 100>;
+}
+
+ApplicationParameters
+{
+    L0       100;    // length scale in cells
+    Reynolds 5000;   // Re = u_0 L0 / nu
+    u_0      0.05;   // velocity scale
+
+}
+
+CommunicationHiding
+{
+    // thickness of the outer slabs in x, y and z; 8 cells in x keep the inner region aligned
+    // with the 256-byte rows of the fields on LUMI-G (1 is waLBerla's default)
+    innerOuterSplit <8, 1, 1>;
+}

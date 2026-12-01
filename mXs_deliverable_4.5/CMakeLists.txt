@@ -7,5 +7,6 @@ endif()
 
 add_subdirectory (KidaVortex_PopSpaceBgk)
 add_subdirectory (KidaVortex_PopSpaceBgk_timed)
+add_subdirectory (KidaVortex_PopSpaceBgk_hiding_timed)
 add_subdirectory (KidaVortex_MomSpaceBgkPopCollision_timed)
 add_subdirectory (KidaVortex_MomSpaceBgkMomCollision_timed)
